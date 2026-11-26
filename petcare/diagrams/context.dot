@@ -1,0 +1,36 @@
+
+digraph Context {
+  graph [rankdir=LR, fontname="DejaVu Sans", pad=0.3, nodesep=0.5, ranksep=1.3];
+  node  [fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#444444"];
+
+  system [shape=box, style="rounded,filled", fillcolor="#1f5f8b", fontcolor="white", fontsize=14,
+          width=2.6, height=1.6, label="PetCare\ninformační systém\nveterinárních klinik\n(PostgreSQL 17)"];
+
+  node [shape=box, style="rounded,filled", fillcolor="#eaf2f8", color="#1f5f8b"];
+  client  [label="Klient\n(majitel zvířete)\nweb / mobil"];
+  staff   [label="Personál kliniky\n(veterinář, sestra,\nrecepční)"];
+  manager [label="Vedení kliniky\n(admin)"];
+
+  node [shape=box, style="rounded,filled,dashed", fillcolor="#fff6e0", color="#c58b00"];
+  pay     [label="Platební brána\n(karty)"];
+  notify  [label="E-mail / SMS\nslužba"];
+  chip    [label="Národní registr\nčipovaných zvířat"];
+  account [label="Účetní systém"];
+
+  client  -> system [label="registrace, přihlášení,\nobjednání termínu, platba"];
+  system  -> client [label="historie návštěv, očkování,\nfaktury"];
+  staff   -> system [label="termíny, diagnózy, úkony,\npředpisy, očkování"];
+  system  -> staff  [label="karta pacienta,\nrozpis dne"];
+  manager -> system [label="zaměstnanci, ceník,\nrole a práva"];
+  system  -> manager [label="reporty tržeb\n(materializovaný pohled)"];
+  system  -> pay    [label="požadavek na platbu"];
+  pay     -> system [label="potvrzení platby"];
+  system  -> notify [label="připomínka termínu\na očkování"];
+  system  -> chip   [label="dotaz na číslo čipu"];
+  chip    -> system [label="údaje o registraci"];
+  system  -> account [label="export faktur\na plateb"];
+
+  {rank=same; client; staff; manager;}
+  {rank=same; pay; notify; chip; account;}
+}
